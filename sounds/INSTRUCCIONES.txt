@@ -1,0 +1,48 @@
+INSTRUCCIONES PARA AGREGAR SONIDOS
+====================================
+
+Coloca los siguientes archivos de audio en esta carpeta:
+
+1. intro.mp3 
+   - Sonido que se reproduce al inicio de cada ronda
+   - Se activa con: ESPACIO
+   - Recomendación: Un "ding" o sonido de campana
+
+2. correct.mp3
+   - Sonido cuando se revela una respuesta correcta
+   - Se activa con: 1, 2, 3, 4, 5
+   - Recomendación: Un "ding" alegre o sonido de acierto
+
+3. wrong.mp3
+   - Sonido cuando hay un strike/error
+   - Se activa con: X
+   - Recomendación: Un "buzzer" o sonido de error (EHHHHH)
+
+4. ambiguous.mp3
+   - Sonido cuando la respuesta necesita aclaración
+   - Se activa con: A
+   - Recomendación: Un tono neutro o "hmm"
+
+5. win.mp3
+   - Sonido cuando un equipo gana/celebración
+   - Se activa con: V
+   - Recomendación: Aplausos, música de celebración
+
+6. raffle.mp3
+   - Sonido para rifas o momentos especiales
+   - Se activa con: L
+   - Recomendación: Redoble de tambor, música de suspenso
+
+FORMATOS SOPORTADOS:
+- MP3 (recomendado)
+- WAV
+- OGG
+
+Puedes encontrar sonidos similares al programa original en:
+- YouTube (busca "Family Feud sound effects")
+- Sitios de efectos de sonido gratuitos
+- Grabar tus propios sonidos
+
+Nota: Una vez que agregues los archivos, deberás descomentar
+las líneas de código en game.jsx para activar el audio.
+

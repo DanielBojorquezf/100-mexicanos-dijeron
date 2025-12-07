@@ -1,0 +1,164 @@
+PLANTILLA PARA AGREGAR TUS PREGUNTAS
+======================================
+
+Copia y pega esta plantilla en game.jsx, en la sección gameData.
+Reemplaza las preguntas y respuestas con las tuyas.
+
+IMPORTANTE: 
+- Los puntos deben sumar aproximadamente 100
+- Ordena las respuestas de mayor a menor puntos
+- Las rondas 6-7 tienen multiplier: 2 (doble)
+- La ronda 8 tiene multiplier: 3 (triple)
+
+═══════════════════════════════════════════════════════════════
+
+// RONDA 1 - NORMAL
+{
+    round: 1,
+    multiplier: 1,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 45 },
+        { text: "Segunda más popular", points: 30 },
+        { text: "Tercera", points: 15 },
+        { text: "Cuarta", points: 7 },
+        { text: "Menos popular", points: 3 }
+    ]
+},
+
+// RONDA 2 - NORMAL
+{
+    round: 2,
+    multiplier: 1,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 40 },
+        { text: "Segunda más popular", points: 25 },
+        { text: "Tercera", points: 20 },
+        { text: "Cuarta", points: 10 },
+        { text: "Menos popular", points: 5 }
+    ]
+},
+
+// RONDA 3 - NORMAL
+{
+    round: 3,
+    multiplier: 1,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 50 },
+        { text: "Segunda más popular", points: 28 },
+        { text: "Tercera", points: 12 },
+        { text: "Cuarta", points: 7 },
+        { text: "Menos popular", points: 3 }
+    ]
+},
+
+// RONDA 4 - NORMAL
+{
+    round: 4,
+    multiplier: 1,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 42 },
+        { text: "Segunda más popular", points: 30 },
+        { text: "Tercera", points: 18 },
+        { text: "Cuarta", points: 8 },
+        { text: "Menos popular", points: 2 }
+    ]
+},
+
+// RONDA 5 - NORMAL
+{
+    round: 5,
+    multiplier: 1,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 38 },
+        { text: "Segunda más popular", points: 32 },
+        { text: "Tercera", points: 20 },
+        { text: "Cuarta", points: 8 },
+        { text: "Menos popular", points: 2 }
+    ]
+},
+
+// RONDA 6 - DOBLE ⭐⭐
+{
+    round: 6,
+    multiplier: 2,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 45 },
+        { text: "Segunda más popular", points: 28 },
+        { text: "Tercera", points: 17 },
+        { text: "Cuarta", points: 7 },
+        { text: "Menos popular", points: 3 }
+    ]
+},
+
+// RONDA 7 - DOBLE ⭐⭐
+{
+    round: 7,
+    multiplier: 2,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 48 },
+        { text: "Segunda más popular", points: 26 },
+        { text: "Tercera", points: 16 },
+        { text: "Cuarta", points: 7 },
+        { text: "Menos popular", points: 3 }
+    ]
+},
+
+// RONDA 8 - TRIPLE ⭐⭐⭐
+{
+    round: 8,
+    multiplier: 3,
+    question: "TU PREGUNTA AQUÍ",
+    answers: [
+        { text: "Respuesta más popular", points: 50 },
+        { text: "Segunda más popular", points: 30 },
+        { text: "Tercera", points: 12 },
+        { text: "Cuarta", points: 6 },
+        { text: "Menos popular", points: 2 }
+    ]
+}
+
+═══════════════════════════════════════════════════════════════
+
+EJEMPLOS DE PREGUNTAS:
+
+1. "¿Qué le pones a los tacos?"
+   - Salsa, Limón, Cilantro, Cebolla, Aguacate
+
+2. "¿Qué haces cuando llegas del trabajo?"
+   - Descansar, Comer, Bañarse, Ver TV, Dormir
+
+3. "¿Qué llevas a la playa?"
+   - Traje de baño, Toalla, Bloqueador, Sombrilla, Comida
+
+4. "Nombra un animal que vuela"
+   - Pájaro, Mariposa, Mosca, Murciélago, Abeja
+
+5. "¿Qué compras en el supermercado?"
+   - Leche, Pan, Huevo, Carne, Verduras
+
+6. "¿Qué hay en una fiesta?"
+   - Música, Comida, Bebidas, Amigos, Pastel
+
+7. "¿Qué haces en tu día libre?"
+   - Dormir, Ver películas, Salir, Limpiar, Videojuegos
+
+8. "Algo que usas todos los días"
+   - Celular, Ropa, Cepillo de dientes, Zapatos, Lentes
+
+═══════════════════════════════════════════════════════════════
+
+CONSEJOS:
+
+✓ Usa preguntas abiertas que tengan múltiples respuestas válidas
+✓ Asegúrate de que los puntos reflejen la popularidad de cada respuesta
+✓ Las preguntas más difíciles van mejor en las rondas dobles y triples
+✓ Prueba el juego antes del evento para verificar que todo funcione
+✓ Ten respuestas de repuesto por si hay confusión
+

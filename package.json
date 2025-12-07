@@ -1,0 +1,22 @@
+{
+  "name": "100-mexicanos-dijeron",
+  "version": "1.0.0",
+  "description": "Juego interactivo estilo Family Feud para presentaciones",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo '🎮 Abre index.html en tu navegador' && echo '📖 Lee README.md para instrucciones' && echo '⌨️  Lee CONTROLES.md para ver los controles'",
+    "help": "cat README.md"
+  },
+  "keywords": [
+    "game",
+    "family-feud",
+    "100-mexicanos-dijeron",
+    "quiz",
+    "react"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
+
