@@ -1,104 +1,7 @@
 const { useState, useEffect, useRef } = React;
 
-// Datos del juego - AQUÍ PONDRÁS TUS PREGUNTAS Y RESPUESTAS
-const gameData = [
-    {
-        round: 1,
-        multiplier: 1,
-        question: "Pregunta de ejemplo 1",
-        answers: [
-            { text: "Respuesta 1", points: 45 },
-            { text: "Respuesta 2", points: 30 },
-            { text: "Respuesta 3", points: 15 },
-            { text: "Respuesta 4", points: 7 },
-            { text: "Respuesta 5", points: 3 }
-        ]
-    },
-    {
-        round: 2,
-        multiplier: 1,
-        question: "Pregunta de ejemplo 2",
-        answers: [
-            { text: "Respuesta 1", points: 40 },
-            { text: "Respuesta 2", points: 25 },
-            { text: "Respuesta 3", points: 20 },
-            { text: "Respuesta 4", points: 10 },
-            { text: "Respuesta 5", points: 5 }
-        ]
-    },
-    {
-        round: 3,
-        multiplier: 1,
-        question: "Pregunta de ejemplo 3",
-        answers: [
-            { text: "Respuesta 1", points: 50 },
-            { text: "Respuesta 2", points: 28 },
-            { text: "Respuesta 3", points: 12 },
-            { text: "Respuesta 4", points: 7 },
-            { text: "Respuesta 5", points: 3 }
-        ]
-    },
-    {
-        round: 4,
-        multiplier: 1,
-        question: "Pregunta de ejemplo 4",
-        answers: [
-            { text: "Respuesta 1", points: 42 },
-            { text: "Respuesta 2", points: 30 },
-            { text: "Respuesta 3", points: 18 },
-            { text: "Respuesta 4", points: 8 },
-            { text: "Respuesta 5", points: 2 }
-        ]
-    },
-    {
-        round: 5,
-        multiplier: 1,
-        question: "Pregunta de ejemplo 5",
-        answers: [
-            { text: "Respuesta 1", points: 38 },
-            { text: "Respuesta 2", points: 32 },
-            { text: "Respuesta 3", points: 20 },
-            { text: "Respuesta 4", points: 8 },
-            { text: "Respuesta 5", points: 2 }
-        ]
-    },
-    {
-        round: 6,
-        multiplier: 2,
-        question: "Pregunta DOBLE 1",
-        answers: [
-            { text: "Respuesta 1", points: 45 },
-            { text: "Respuesta 2", points: 28 },
-            { text: "Respuesta 3", points: 17 },
-            { text: "Respuesta 4", points: 7 },
-            { text: "Respuesta 5", points: 3 }
-        ]
-    },
-    {
-        round: 7,
-        multiplier: 2,
-        question: "Pregunta DOBLE 2",
-        answers: [
-            { text: "Respuesta 1", points: 48 },
-            { text: "Respuesta 2", points: 26 },
-            { text: "Respuesta 3", points: 16 },
-            { text: "Respuesta 4", points: 7 },
-            { text: "Respuesta 5", points: 3 }
-        ]
-    },
-    {
-        round: 8,
-        multiplier: 3,
-        question: "Pregunta TRIPLE",
-        answers: [
-            { text: "Respuesta 1", points: 50 },
-            { text: "Respuesta 2", points: 30 },
-            { text: "Respuesta 3", points: 12 },
-            { text: "Respuesta 4", points: 6 },
-            { text: "Respuesta 5", points: 2 }
-        ]
-    }
-];
+// Variable global para almacenar los datos del juego
+let gameData = [];
 
 // Componente de configuración de equipos
 function TeamSetupScreen({ onSave, defaultTeam1, defaultTeam2, onCancel }) {
@@ -233,6 +136,9 @@ const setupStyles = {
 };
 
 function Game() {
+    // Estado para cargar los datos del juego
+    const [dataLoaded, setDataLoaded] = useState(false);
+    
     // Cargar nombres de equipos desde localStorage o usar valores por defecto
     const [team1Name, setTeam1Name] = useState(() => {
         const saved = localStorage.getItem('team1Name');
@@ -271,6 +177,22 @@ function Game() {
 
     // Referencias para intervalos de typing
     const typingIntervals = useRef({});
+
+    // Cargar datos del juego desde JSON
+    useEffect(() => {
+        fetch('./questions.json')
+            .then(response => response.json())
+            .then(data => {
+                gameData = data;
+                setDataLoaded(true);
+            })
+            .catch(error => {
+                console.error('Error cargando las preguntas:', error);
+                // Datos por defecto en caso de error
+                gameData = [];
+                setDataLoaded(true);
+            });
+    }, []);
 
     const roundData = gameData[currentRound];
 
@@ -517,6 +439,17 @@ function Game() {
         setTypingTexts({});
     };
 
+    // Mostrar mensaje de carga mientras se cargan los datos
+    if (!dataLoaded) {
+        return (
+            <div style={styles.container}>
+                <div style={{...styles.title, marginTop: '50vh', transform: 'translateY(-50%)'}}>
+                    Cargando preguntas...
+                </div>
+            </div>
+        );
+    }
+
     if (!roundData) return null;
 
     // Pantalla de configuración de equipos
@@ -529,6 +462,7 @@ function Game() {
             {/* Panel superior con título y puntos de ronda */}
             <div style={styles.header}>
                 <div style={styles.titleContainer}>
+                    <div style={styles.christmasTitle}>🎄 ¡Feliz Navidad! 🎄</div>
                     <div style={styles.title}>
                         Ronda {roundData.round}
                         {roundData.multiplier > 1 && (
@@ -556,6 +490,12 @@ function Game() {
 
                 {/* Tablero central */}
                 <div style={styles.boardContainer}>
+                    {/* Decoraciones navideñas en las esquinas */}
+                    <div style={{...styles.cornerDecoration, top: '10px', left: '10px'}}>🎁</div>
+                    <div style={{...styles.cornerDecoration, top: '10px', right: '10px'}}>🎁</div>
+                    <div style={{...styles.cornerDecoration, bottom: '10px', left: '10px'}}>🎁</div>
+                    <div style={{...styles.cornerDecoration, bottom: '10px', right: '10px'}}>🎁</div>
+                    
                     {/* Indicador de ronda */}
                     <div style={styles.roundIndicator}>
                         Ronda {roundData.round}
@@ -651,6 +591,14 @@ const styles = {
         flexDirection: 'column',
         alignItems: 'center',
         marginBottom: '20px',
+    },
+    christmasTitle: {
+        fontSize: '36px',
+        fontWeight: 'bold',
+        color: '#ffd700',
+        textShadow: '0 0 20px #ffd700, 0 0 40px #ffd700, 3px 3px 6px rgba(0,0,0,0.8)',
+        marginBottom: '10px',
+        animation: 'sparkle 2s ease-in-out infinite',
     },
     title: {
         fontSize: '48px',
@@ -762,6 +710,12 @@ const styles = {
         position: 'relative',
         width: '900px',
         minWidth: '900px',
+    },
+    cornerDecoration: {
+        position: 'absolute',
+        fontSize: '40px',
+        animation: 'bounce 2s ease-in-out infinite',
+        zIndex: 1,
     },
     questionBox: {
         fontSize: '28px',
@@ -930,6 +884,26 @@ styleSheet.textContent = `
     @keyframes blinkCursor {
         0%, 50% { opacity: 1; }
         51%, 100% { opacity: 0; }
+    }
+    
+    @keyframes sparkle {
+        0%, 100% { 
+            transform: scale(1);
+            filter: brightness(1);
+        }
+        50% { 
+            transform: scale(1.05);
+            filter: brightness(1.3);
+        }
+    }
+    
+    @keyframes bounce {
+        0%, 100% { 
+            transform: translateY(0) rotate(0deg);
+        }
+        50% { 
+            transform: translateY(-10px) rotate(10deg);
+        }
     }
 `;
 document.head.appendChild(styleSheet);

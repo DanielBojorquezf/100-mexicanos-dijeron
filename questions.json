@@ -1,0 +1,110 @@
+[
+    {
+        "round": 1,
+        "multiplier": 1,
+        "question": "Pregunta típica que haces cuando nace un bebé...",
+        "answers": [
+            { "text": "A quién se parece", "points": 45 },
+            { "text": "Cómo se va a llamar", "points": 28 },
+            { "text": "Qué sexo es", "points": 15 },
+            { "text": "Cuánto pesó", "points": 8 },
+            { "text": "Cuánto midió", "points": 4 }
+        ]
+    },
+    {
+        "round": 2,
+        "multiplier": 1,
+        "question": "Además de \"mi amor\", ¿cómo le dices a tu pareja de cariño?",
+        "answers": [
+            { "text": "Mi vida", "points": 42 },
+            { "text": "Bebé", "points": 30 },
+            { "text": "Cariño", "points": 18 },
+            { "text": "Cielo", "points": 7 },
+            { "text": "Corazón", "points": 3 }
+        ]
+    },
+    {
+        "round": 3,
+        "multiplier": 1,
+        "question": "¿Qué harías para conquistar a una mujer?",
+        "answers": [
+            { "text": "Dar regalos", "points": 38 },
+            { "text": "Invitarla a salir", "points": 32 },
+            { "text": "Llevarle serenata", "points": 20 },
+            { "text": "Pagar la cuenta", "points": 8 },
+            { "text": "Poner propiedades a su nombre", "points": 2 }
+        ]
+    },
+    {
+        "round": 4,
+        "multiplier": 1,
+        "question": "¿De qué otra forma se dice cuando alguien está borracho?",
+        "answers": [
+            { "text": "Pedo", "points": 48 },
+            { "text": "Alegre/happy", "points": 25 },
+            { "text": "Ebrio", "points": 15 },
+            { "text": "Hasta atrás", "points": 9 },
+            { "text": "Hasta las chanclas", "points": 3 }
+        ]
+    },
+    {
+        "round": 5,
+        "multiplier": 1,
+        "question": "Algo que haga a una mujer atractiva...",
+        "answers": [
+            { "text": "Su inteligencia", "points": 40 },
+            { "text": "Sus ojos", "points": 30 },
+            { "text": "Sus valores", "points": 18 },
+            { "text": "Sus sentimientos", "points": 9 },
+            { "text": "Sus talentos", "points": 3 }
+        ]
+    },
+    {
+        "round": 6,
+        "multiplier": 2,
+        "question": "Sabes que tu compa está pedo cuando...",
+        "answers": [
+            { "text": "Se pone a llorar", "points": 35 },
+            { "text": "No habla bien", "points": 28 },
+            { "text": "Le marca a su ex", "points": 22 },
+            { "text": "Vomita", "points": 12 },
+            { "text": "Se pone mala copa", "points": 3 }
+        ]
+    },
+    {
+        "round": 7,
+        "multiplier": 2,
+        "question": "Qué haces cuando te ponen los cuernos...",
+        "answers": [
+            { "text": "Llorar", "points": 40 },
+            { "text": "Dejarlo", "points": 30 },
+            { "text": "Quemarlo en redes", "points": 18 },
+            { "text": "Poncharle las llantas del carro", "points": 9 },
+            { "text": "Decirle a mi mamá", "points": 3 }
+        ]
+    },
+    {
+        "round": 8,
+        "multiplier": 3,
+        "question": "Menciona algo que utilice un albañil",
+        "answers": [
+            { "text": "Pala", "points": 45 },
+            { "text": "Carretilla", "points": 28 },
+            { "text": "Ladrillos", "points": 17 },
+            { "text": "Cemento", "points": 8 },
+            { "text": "Mochila de la barbie", "points": 2 }
+        ]
+    },
+    {
+        "round": 9,
+        "multiplier": 1,
+        "question": "Artículo que los hombres no cambian hasta que se los regalan...",
+        "answers": [
+            { "text": "Cartera", "points": 38 },
+            { "text": "Calcetines", "points": 32 },
+            { "text": "Tirahuesos", "points": 20 },
+            { "text": "Cinturones", "points": 8 },
+            { "text": "Boxers", "points": 2 }
+        ]
+    }
+]
