@@ -178,23 +178,28 @@ function Game() {
     // Referencias para intervalos de typing
     const typingIntervals = useRef({});
 
+    // Estado para almacenar los datos del juego
+    const [gameDataState, setGameDataState] = useState([]);
+
     // Cargar datos del juego desde JSON
     useEffect(() => {
         fetch('./questions.json')
             .then(response => response.json())
             .then(data => {
                 gameData = data;
+                setGameDataState(data);
                 setDataLoaded(true);
             })
             .catch(error => {
                 console.error('Error cargando las preguntas:', error);
                 // Datos por defecto en caso de error
                 gameData = [];
+                setGameDataState([]);
                 setDataLoaded(true);
             });
     }, []);
 
-    const roundData = gameData[currentRound];
+    const roundData = gameDataState[currentRound] || gameData[currentRound];
 
     // Guardar nombres en localStorage cuando cambien
     const handleSaveTeamNames = (name1, name2) => {
@@ -230,6 +235,8 @@ function Game() {
 
     // Controles de teclado
     useEffect(() => {
+        if (!dataLoaded) return; // No agregar listeners hasta que los datos estén cargados
+        
         const handleKeyPress = (e) => {
             const key = e.key.toLowerCase();
             
@@ -273,8 +280,11 @@ function Game() {
             // Cambiar equipo que está adivinando (Tab)
             if (key === 'tab') {
                 e.preventDefault();
-                setGuessingTeam(guessingTeam === 1 ? 2 : 1);
-                setCurrentTeam(guessingTeam === 1 ? 2 : 1);
+                setGuessingTeam(prev => {
+                    const newTeam = prev === 1 ? 2 : 1;
+                    setCurrentTeam(newTeam);
+                    return newTeam;
+                });
             }
             
             // Dar puntos al equipo 1 (Q)
@@ -311,7 +321,7 @@ function Game() {
 
         window.addEventListener('keydown', handleKeyPress);
         return () => window.removeEventListener('keydown', handleKeyPress);
-    }, [currentRound, revealedAnswers, strikes, roundPoints, guessingTeam]);
+    }, [dataLoaded, currentRound]);
 
     const playSound = (type) => {
         console.log(`Reproduciendo sonido: ${type}`);
@@ -324,11 +334,17 @@ function Game() {
     };
 
     const revealAnswer = (index) => {
-        if (revealedAnswers.includes(index) || !roundData) return;
+        const currentRoundData = gameDataState[currentRound] || gameData[currentRound];
+        if (!currentRoundData || !currentRoundData.answers || revealedAnswers.includes(index)) return;
+        if (index < 0 || index >= currentRoundData.answers.length) return;
         
-        setRevealedAnswers([...revealedAnswers, index]);
-        const points = roundData.answers[index].points * roundData.multiplier;
-        setRoundPoints(roundPoints + points);
+        setRevealedAnswers(prev => {
+            if (prev.includes(index)) return prev;
+            return [...prev, index];
+        });
+        
+        const points = currentRoundData.answers[index].points * currentRoundData.multiplier;
+        setRoundPoints(prev => prev + points);
         setAnimatingReveal(index);
         playSound('correct');
         
@@ -338,7 +354,7 @@ function Game() {
         }
         
         // Iniciar efecto de typing
-        const answerText = roundData.answers[index].text;
+        const answerText = currentRoundData.answers[index].text;
         setTypingTexts(prev => ({ ...prev, [index]: '' }));
         
         // Escribir letra por letra
@@ -360,56 +376,66 @@ function Game() {
     };
 
     const addStrike = () => {
-        if (strikes < 3) {
-            setAnimatingStrike(true);
-            playSound('wrong');
-            const newStrikes = strikes + 1;
-            setStrikes(newStrikes);
-            
-            setTimeout(() => setAnimatingStrike(false), 500);
-            
-            if (newStrikes === 3) {
-                setTimeout(() => {
-                    if (!isStealMode) {
-                        setIsStealMode(true);
-                        // El robo va al equipo contrario al que está adivinando
-                        const stealingTeam = guessingTeam === 1 ? 2 : 1;
-                        setCurrentTeam(stealingTeam);
-                    }
-                }, 1000);
+        setStrikes(prev => {
+            if (prev < 3) {
+                const newStrikes = prev + 1;
+                setAnimatingStrike(true);
+                playSound('wrong');
+                
+                setTimeout(() => setAnimatingStrike(false), 500);
+                
+                if (newStrikes === 3) {
+                    setTimeout(() => {
+                        setIsStealMode(prevMode => {
+                            if (!prevMode) {
+                                setIsStealMode(true);
+                                setGuessingTeam(prevTeam => {
+                                    const stealingTeam = prevTeam === 1 ? 2 : 1;
+                                    setCurrentTeam(stealingTeam);
+                                    return prevTeam;
+                                });
+                            }
+                            return true;
+                        });
+                    }, 1000);
+                }
+                return newStrikes;
             }
-        }
+            return prev;
+        });
     };
 
     const removeStrike = () => {
-        if (strikes > 0) {
-            setStrikes(strikes - 1);
-        }
+        setStrikes(prev => prev > 0 ? prev - 1 : prev);
     };
 
     const switchTeam = () => {
-        setCurrentTeam(currentTeam === 1 ? 2 : 1);
+        setCurrentTeam(prev => prev === 1 ? 2 : 1);
     };
 
     const awardPointsToTeam = (team) => {
-        if (team === 1) {
-            setTeam1Score(team1Score + roundPoints);
-        } else {
-            setTeam2Score(team2Score + roundPoints);
-        }
-        playSound('win');
+        setRoundPoints(currentPoints => {
+            if (team === 1) {
+                setTeam1Score(prev => prev + currentPoints);
+            } else {
+                setTeam2Score(prev => prev + currentPoints);
+            }
+            playSound('win');
+            return currentPoints;
+        });
         // No reiniciar automáticamente, esperar a siguiente ronda
     };
 
     const nextRound = () => {
-        if (currentRound < gameData.length - 1) {
+        const dataLength = gameDataState.length || gameData.length;
+        if (currentRound < dataLength - 1) {
             // Limpiar todos los intervalos de typing
             Object.values(typingIntervals.current).forEach(interval => {
                 clearInterval(interval);
             });
             typingIntervals.current = {};
             
-            setCurrentRound(currentRound + 1);
+            setCurrentRound(prev => prev + 1);
             setRevealedAnswers([]);
             setStrikes(0);
             setRoundPoints(0);
